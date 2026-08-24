@@ -1,3 +1,6 @@
+# Live Link
+https://voice-command-shopping-assistant-phi.vercel.app/
+
 # Voice Command Shopping Assistant
 
 A mobile-first shopping-list prototype that understands natural-language voice or typed commands, organizes a list, searches a local catalog, and offers explainable suggestions. It is intentionally free, private, and reliable for demonstrations: list data is saved in browser `localStorage`; sale labels come from a **sample local catalog**, never live supermarket data.
