@@ -1,0 +1,8 @@
+import { describe, it, expect } from 'vitest';
+import { parseCommand } from './nlp.js';
+describe('shopping command parser',()=>{
+ it('parses additions and quantities',()=>{expect(parseCommand('Add 2 bottles of water')).toMatchObject({intent:'ADD',item:'water',quantity:2,unit:'bottle'});expect(parseCommand('Buy five apples')).toMatchObject({intent:'ADD',item:'apples',quantity:5});});
+ it('parses list actions',()=>{expect(parseCommand('Remove milk').intent).toBe('REMOVE');expect(parseCommand('Change apples quantity to 3')).toMatchObject({intent:'UPDATE',item:'apples',quantity:3});expect(parseCommand('Mark bread as purchased')).toMatchObject({intent:'PURCHASE',item:'bread'});expect(parseCommand("What's on my list?").intent).toBe('SHOW');});
+ it('parses product searches and Hindi',()=>{expect(parseCommand('Find organic apples')).toMatchObject({intent:'SEARCH',item:'apples',attribute:'organic'});expect(parseCommand('Find toothpaste under ₹300')).toMatchObject({intent:'SEARCH',item:'toothpaste',maxPrice:300});expect(parseCommand('Show me large bottles of water')).toMatchObject({intent:'SEARCH',item:'water',size:'large'});expect(parseCommand('दूध जोड़ो')).toMatchObject({intent:'ADD',item:'milk'});expect(parseCommand('दूध हटा दो')).toMatchObject({intent:'REMOVE',item:'milk'});expect(parseCommand('2 सेब खरीदो')).toMatchObject({intent:'ADD',item:'apples',quantity:2});});
+ it('parses practical Bengali and Assamese commands',()=>{expect(parseCommand('দুধ যোগ করুন')).toMatchObject({intent:'ADD',item:'milk'});expect(parseCommand('দুধ সরাও')).toMatchObject({intent:'REMOVE',item:'milk'});expect(parseCommand('গাখীৰ যোগ কৰক')).toMatchObject({intent:'ADD',item:'milk'});expect(parseCommand('গাখীৰ আঁতৰাও')).toMatchObject({intent:'REMOVE',item:'milk'});});
+});
